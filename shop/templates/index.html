@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raritet - Магазин одежды</title>
+</head>
+
+<body>
+
+    <h1>Добро пожаловать на сайт</h1>
+    <h2>Бренды:</h2>
+    <ul>
+        {% for b in brands %}
+        <li> {{ b.name }} </li>
+        {% endfor %}
+    </ul>
+    <hr>
+
+    <h2>Товары: </h2>
+    <ul>
+        {% for pr in products %}
+        <li>
+            <img src="{{ pr.image_url }}" alt="" width="200">
+            <h3>{{ pr.name }} {{ pr.price }} $</h3>
+            <p>
+                Цвета:
+                {% for c in pr.color.all %}
+                <div style="width: 16px; height: 16px; background: {{ c }}"></div>
+                {% endfor %}
+            </p>
+            <p>
+                Размеры:
+                {% for s in pr.size.all %}
+                {{ s }}
+                {% endfor %}
+            </p>
+            <hr>
+            <li>{{ pr.description }}</li>
+            <hr>
+        </li>
+        {% endfor %}
+    </ul>
+
+</body>
+
+</html>
